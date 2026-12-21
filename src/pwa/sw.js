@@ -1,6 +1,6 @@
 /* Tally Master Template Tool - offline cache */
-var CACHE = 'tally-tool-v1';
-var ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+var CACHE = 'maa-auto-tool-v2';
+var ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-1024.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(

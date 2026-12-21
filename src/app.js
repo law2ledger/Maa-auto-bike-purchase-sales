@@ -715,4 +715,10 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+
+  /* offline + installable (https ya localhost par; file:// par service worker nahi chalta) */
+  var swOK = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if ('serviceWorker' in navigator && swOK) {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  }
 })();

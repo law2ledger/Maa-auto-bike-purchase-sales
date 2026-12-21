@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tally Purchase / Sales → Master Template</title>
+<title>Maa Auto — Bike Purchase &amp; Sales</title>
 <style>
   :root{
     --ink:#14181f; --muted:#5d6b7d; --line:#e2e7ee; --bg:#f4f6f9; --card:#ffffff;
@@ -82,7 +82,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>Tally → <span>Master Template</span></h1>
+    <h1>Maa Auto <span>— Purchase &amp; Sales</span></h1>
   </header>
   <p class="sub" id="hint">Part purchase aur bike purchase ki Tally Excel files daalein — sab ek hi Master Purchase Template me jod kar export ho jayengi.</p>
 
@@ -904,6 +904,12 @@ var TEMPLATE_SERVICE_B64="UEsDBBQAAAAIAAAAIQBMQQIRXwEAAJAEAAATAAAAW0NvbnRlbnRfVH
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+
+  /* offline + installable (https ya localhost par; file:// par service worker nahi chalta) */
+  var swOK = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if ('serviceWorker' in navigator && swOK) {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  }
 })();
 </script>
 </body>

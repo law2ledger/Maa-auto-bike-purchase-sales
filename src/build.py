@@ -42,7 +42,16 @@ def main():
     out = os.path.join(out_dir, 'index.html')
     with open(out, 'w', encoding='utf-8') as f:
         f.write(html)
-    print('built %s (%d KB)' % (out, len(html) // 1024))
+
+    # PWA files (install shortcut + offline) docs me copy karo
+    pwa = os.path.join(ROOT, 'src', 'pwa')
+    for name in sorted(os.listdir(pwa)):
+        with open(os.path.join(pwa, name), 'rb') as f:
+            data = f.read()
+        with open(os.path.join(out_dir, name), 'wb') as f:
+            f.write(data)
+
+    print('built %s (%d KB) + PWA files' % (out, len(html) // 1024))
 
 
 if __name__ == '__main__':
