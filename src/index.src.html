@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tally Purchase / Sales → Master Template</title>
+<style>
+  :root{
+    --ink:#14181f; --muted:#5d6b7d; --line:#e2e7ee; --bg:#f4f6f9; --card:#ffffff;
+    --brand:#1f4e79; --brand2:#2e6da4; --ok:#1c7a4a; --warn:#9a6400; --err:#b3261e;
+    --parts:#0f6b5c; --bike:#7a3d00; --svc:#4a3f8f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Segoe UI",Roboto,"Noto Sans Devanagari","Nirmala UI",Arial,sans-serif;
+    font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:22px 16px 60px}
+  header.top{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between;margin-bottom:4px}
+  h1{font-size:22px;margin:0;letter-spacing:-.2px}
+  h1 span{color:var(--brand)}
+  .sub{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+  .tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+  .tab{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--muted);
+    padding:9px 18px;border-radius:10px;font-weight:600;font-size:14px;transition:.15s}
+  .tab:hover{border-color:#b9c6d6;color:var(--ink)}
+  .tab.active{background:var(--brand);border-color:var(--brand);color:#fff}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px;
+    box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  .card h2{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 12px}
+  #drop{border:2px dashed #c4cfdd;border-radius:12px;padding:26px 16px;text-align:center;background:#fbfcfe;transition:.15s}
+  #drop.over{border-color:var(--brand2);background:#eef4fb}
+  #drop .big{font-size:16px;font-weight:600;margin-bottom:4px}
+  #drop .small{color:var(--muted);font-size:13px;margin-bottom:14px}
+  button{font:inherit;cursor:pointer;border-radius:9px;border:1px solid var(--line);background:#fff;
+    padding:9px 16px;color:var(--ink);transition:.15s}
+  button:hover{border-color:#b9c6d6}
+  button.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+  button.primary:hover{background:#1a4166}
+  button.primary:disabled,button:disabled{opacity:.45;cursor:not-allowed}
+  button.ghost{background:transparent}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .msg{padding:10px 14px;border-radius:9px;font-size:14px;margin-top:12px;border:1px solid}
+  .msg.ok{background:#edf8f2;border-color:#bfe3d0;color:#125c39}
+  .msg.warn{background:#fff7e6;border-color:#f0dcae;color:#7a5200}
+  .msg.err{background:#fdecea;border-color:#f2c4c0;color:#8f1d17}
+  .empty{color:var(--muted);font-size:14px;padding:6px 2px}
+  .note{color:var(--muted);font-size:13px;margin:-4px 0 12px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;white-space:nowrap}
+  td.r,th.r{text-align:right}
+  td.fname{max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:20px;border:1px solid;white-space:nowrap}
+  .tag.parts{color:var(--parts);border-color:#a9d5cc;background:#eef8f6}
+  .tag.bike{color:var(--bike);border-color:#e3c9a4;background:#fdf4e8}
+  .tag.service{color:#0f5a7a;border-color:#a9cfe0;background:#eef6fa}
+  .tag.svc{color:var(--svc);border-color:#c6c0e4;background:#f3f1fb}
+  button.del{padding:5px 10px;font-size:13px;color:var(--err);border-color:#f0c8c4;background:#fff}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+  .stat{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .stat .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .stat .v{font-size:16px;font-weight:600;margin-top:2px}
+  .stat.total{background:#eef4fb;border-color:#c6d8ea}
+  .stat.total .v{color:var(--brand);font-size:18px}
+  footer{color:var(--muted);font-size:12px;text-align:center;margin-top:26px}
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  @media (max-width:560px){
+    h1{font-size:19px} .wrap{padding:16px 12px 50px}
+    .tab{padding:8px 13px;font-size:13px}
+    th,td{padding:8px 6px;font-size:13px}
+    table thead{display:none}
+    table,tbody,tr,td{display:block;width:100%}
+    tr{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px;background:#fbfcfe}
+    td{border:none;padding:3px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left}
+    td:before{content:attr(data-label);color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;flex:0 0 auto}
+    td.fname{max-width:none;white-space:normal;overflow:visible;font-weight:600;display:block;margin-bottom:4px}
+    td.fname:before{content:none}
+    td.r{text-align:right}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Tally → <span>Master Template</span></h1>
+  </header>
+  <p class="sub" id="hint">Part purchase aur bike purchase ki Tally Excel files daalein — sab ek hi Master Purchase Template me jod kar export ho jayengi.</p>
+
+  <div class="tabs">
+    <button class="tab active" id="tabPurchase">Purchase</button>
+    <button class="tab" id="tabSales">Sales</button>
+  </div>
+
+  <div class="card">
+    <div id="drop">
+      <div class="big">Excel file yahan chhodein</div>
+      <div class="small">Tally export (.xlsx) · ek saath kai files chun sakte hain · mahina dar mahina jodte rahiye</div>
+      <div class="row" style="justify-content:center">
+        <button class="primary" id="pickBtn">File chunein</button>
+      </div>
+      <input type="file" id="fileInput" accept=".xlsx,.xls,.xlsm" multiple hidden>
+    </div>
+    <div class="msg" id="msg" style="display:none"></div>
+  </div>
+
+  <div class="card">
+    <h2>Judi hui files</h2>
+    <div class="empty" id="emptyMsg">Abhi koi file nahi judi hai.</div>
+    <div class="scroll" id="tableWrap" style="display:none">
+      <table>
+        <thead><tr><th>File</th><th>Type</th><th class="r">Invoice</th><th class="r">Rows</th><th class="r">Amount</th><th></th></tr></thead>
+        <tbody id="batchBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 id="salesTitle">Total (export me ye sab jayega)</h2>
+    <div class="stats">
+      <div class="stat"><div class="k">Rows</div><div class="v" id="stRows">0</div></div>
+      <div class="stat"><div class="k">Invoice</div><div class="v" id="stInv">0</div></div>
+      <div class="stat"><div class="k">Taxable</div><div class="v" id="stTax">₹0.00</div></div>
+      <div class="stat"><div class="k">CGST</div><div class="v" id="stCgst">₹0.00</div></div>
+      <div class="stat"><div class="k">SGST</div><div class="v" id="stSgst">₹0.00</div></div>
+      <div class="stat total"><div class="k">Grand total</div><div class="v" id="stGrand">₹0.00</div></div>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button class="primary" id="exportBtn" disabled>Master Template export karein (.xlsx)</button>
+      <button class="ghost" id="clearBtn" disabled>Sab clear karein</button>
+    </div>
+  </div>
+
+  <div class="card" id="svcCard" style="display:none">
+    <h2>Service charges — non-itemized template</h2>
+    <p class="note">Service invoice ki UOM = <b>Each</b> wali labour/charge lines apne aap yahan aati hain. Item wali lines upar itemized sales me hi rehti hain.</p>
+    <div class="stats">
+      <div class="stat"><div class="k">Rows</div><div class="v" id="svcRows">0</div></div>
+      <div class="stat"><div class="k">Invoice</div><div class="v" id="svcInv">0</div></div>
+      <div class="stat total"><div class="k">Amount</div><div class="v" id="svcGrand">₹0.00</div></div>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button class="primary" id="svcExportBtn" disabled>Service charges export karein (non-itemized .xlsx)</button>
+    </div>
+  </div>
+
+  <footer>Offline tool · data sirf isi browser me (localStorage) rehta hai · <span id="build"></span></footer>
+</div>
+
+<script>/*__XLSX_LIB__*/</script>
+<script>/*__TEMPLATES__*/</script>
+<script>/*__APP__*/</script>
+</body>
+</html>
