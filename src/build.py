@@ -3,7 +3,7 @@
 
     python3 src/build.py
 
-Output: dist/index.html  (self-contained, no internet needed)
+Output: docs/index.html  (self-contained, no internet needed)
 """
 import base64
 import os
@@ -37,7 +37,7 @@ def main():
     html = html.replace('/*__TEMPLATES__*/', tpl)
     html = html.replace('/*__APP__*/', app)
 
-    out_dir = os.path.join(ROOT, 'dist')
+    out_dir = os.path.join(ROOT, 'docs')
     os.makedirs(out_dir, exist_ok=True)
     out = os.path.join(out_dir, 'index.html')
     with open(out, 'w', encoding='utf-8') as f:

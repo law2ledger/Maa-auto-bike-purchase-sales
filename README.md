@@ -16,7 +16,7 @@ lines Service charges tab me. Zero-value service lines (package inclusions) chho
 
 ## Chalane ka tarika
 
-1. `dist/index.html` ko double-click karein (Chrome / Edge / Firefox).
+1. `docs/index.html` ko double-click karein (Chrome / Edge / Firefox).
 2. Tab chunein, "File chunein" se Tally ki Excel daalein — mahina dar mahina jodte rahiye.
 3. Us tab ka export button dabayein — ek `.xlsx` milegi.
 
@@ -56,7 +56,7 @@ match karaya jata hai. Ek hi invoice dobara import karne par woh skip ho jata ha
 
 ```
 Tally_Purchase_Tool/
-├── dist/index.html                 built, single-file tool (yahi share karein)
+├── docs/index.html                 built, single-file tool (yahi share karein)
 ├── src/
 │   ├── index.src.html              HTML + CSS shell
 │   ├── app.js                      parsing, storage, export logic
@@ -74,7 +74,7 @@ Tally_Purchase_Tool/
 ## Build
 
 ```bash
-python3 src/build.py     # dist/index.html banata hai
+python3 src/build.py     # docs/index.html banata hai
 ```
 
 ## Version
