@@ -124,6 +124,22 @@
     return (model + ' ' + variant).replace(/\s+/g, ' ').trim();
   }
 
+  /* Place of Supply: khali ya sirf code (BH, BR) ho to Bihar; warna asli state ka naam */
+  var STATE_FIX = {
+    'BH': 'Bihar', 'BR': 'Bihar', 'BIHAR': 'Bihar',
+    'W BENGAL': 'West Bengal', 'WEST BENGAL': 'West Bengal', 'WB': 'West Bengal',
+    'UP': 'Uttar Pradesh', 'MP': 'Madhya Pradesh', 'AP': 'Andhra Pradesh',
+    'TN': 'Tamil Nadu', 'MH': 'Maharashtra', 'GJ': 'Gujarat', 'RJ': 'Rajasthan',
+    'PB': 'Punjab', 'HR': 'Haryana', 'DL': 'Delhi', 'OD': 'Odisha', 'OR': 'Odisha'
+  };
+
+  function posName(s) {
+    var v = txt(s).toUpperCase().replace(/[.\s]+/g, ' ').trim();
+    if (!v || v.length <= 2) return 'Bihar';
+    if (STATE_FIX[v]) return STATE_FIX[v];
+    return titleCase(v);
+  }
+
   function titleCase(s) {
     s = txt(s).toLowerCase();
     return s.replace(/(^|\s)([a-z])/g, function (_, a, b) { return a + b.toUpperCase(); });
@@ -238,7 +254,7 @@
         party: cleanParty(get(r, c.party)),
         invNo: invNo,
         date: dt.getTime(),
-        pos: titleCase(get(r, c.state)),
+        pos: posName(get(r, c.state)),
         gstRate: gstRate,
         taxable: taxable,
         igst: r2(num(get(r, c.igstA))),
